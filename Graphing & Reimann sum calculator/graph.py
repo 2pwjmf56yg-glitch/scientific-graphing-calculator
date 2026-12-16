@@ -14,6 +14,34 @@ LIGHT_BLUE = (173, 170, 255)
 WHITE = (255, 255, 255)
 RED = (255, 0, 0)
 
+dx = 0.0005
+
+def get_bounds():
+    bound1 = int(input('lower bound from -15 to 35: '))
+    bound2 = int(input('upper bound from -15 to 35: '))
+    return bound1, bound2
+
+def trapezoidal_sum(points,bound1,bound2):
+    area = 0
+
+    bound1 *= 1/dx
+    bound2 *= 1/dx
+
+    bound1 += 15 * 1/dx
+    bound2 += 15 * 1/dx
+
+    area += (dx/2)*(points[int(bound1)][1])
+    print(f'area: {area}')
+
+    while bound1 < bound2:
+        area +=(dx/2)*(2*points[int(bound1)][1])
+        print(f'area: {area}')
+        bound1+=1
+    
+    area += (dx/2)*(points[int(bound2)][1]) 
+    print(f'area: {area}')
+    return round(area, 4)
+
 def get_points(equation):
     points = []
     y = 0
@@ -28,7 +56,7 @@ def get_points(equation):
             points.append((x,y))
         
 
-        x+=0.01
+        x+=dx
     return points
 
 def morph_points(points):
@@ -59,8 +87,11 @@ def initialize(equation):
     points = get_points(equation)
     visual_points = morph_points(points)
     print(f'points: {points}')
+    bound1, bound2 = get_bounds()
+    
+    area = trapezoidal_sum(points,bound1,bound2)
 
-    return visual_points
+    return visual_points, bound1, bound2, area
 
 def main():
     running = True
@@ -70,9 +101,11 @@ def main():
 
     equation = input('your equation in terms of x: ')
 
-    points = initialize(equation)
+    visual_points, bound1, bound2, area = initialize(equation)
 
     print(f'your equation in terms of x: {equation}')
+
+    print(f'area from {bound1} to {bound2}: {area}')
 
     while running:
         clock.tick(60)       
@@ -94,7 +127,7 @@ def main():
             if hor == 7:
                 pg.draw.line(WIN, RED, (0, i), (WIDTH, i), 1)
 
-        draw_points(points)
+        draw_points(visual_points)
         
         for event in pg.event.get():
             if event.type == pg.QUIT:

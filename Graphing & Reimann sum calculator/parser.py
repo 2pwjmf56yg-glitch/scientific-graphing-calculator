@@ -78,93 +78,101 @@ class parse:
 
 
     def calculate_expression(self, a, b, operator):
-        if operator == '^':
-            
-            b = Fraction(b).limit_denominator(100)
-            
-            if b.denominator != 1:
-                if a < 0 and b.denominator % 2 != 0:
-                    a = a*-1
-                    cmplx = float(round(a**b, 4))
-                    cmplx *= -1
-                    return cmplx
-                elif a < 0 and b.denominator % 2 == 0:
-                    return None          
+        if a == None or b == None:
+            return None
+        else:
+            if operator == '^':
+                if a == 0:
+                    return 0
                 else:
-                    return round(a ** b, 4)
-            else:
-                return round(a**b,4)
-        
-        elif operator == '*':
-            return round(a * b, 4)
-        elif operator == '/':
-            if b == 0:
-                return None
-            else:
-                return round(a / b, 4)
-        elif operator == '+':
-            return a + b    
-        elif operator == '-':
-            return a - b  
+                    b = Fraction(b).limit_denominator(100)
+                    
+                    if b.denominator != 1:
+                        if a < 0 and b.denominator % 2 != 0:
+                            a = a*-1
+                            cmplx = float(round(a**b, 4))
+                            cmplx *= -1
+                            return cmplx
+                        elif a < 0 and b.denominator % 2 == 0:
+                            return None          
+                        else:
+                            return round(a ** b, 4)
+                    else:
+                        return round(a**b,4)
+            
+            elif operator == '*':
+                return round(a * b, 4)
+            elif operator == '/':
+                if b == 0:
+                    return None
+                else:
+                    return round(a / b, 4)
+            elif operator == '+':
+                return a + b    
+            elif operator == '-':
+                return a - b  
 
     def calculate_function(self, a, b):
-        if a == 'sin':
-            return round(math.sin(b),4)
-        elif a == 'cos':
-            return round(math.cos(b),4)
-        elif a == 'tan':
-            if b != pi/2:
-                return round(math.tan(b),4)
-            else: return None
-        elif a == 'asin':
-            return round(math.asin(b),4)
-        elif a == 'acos':
-            return round(math.acos(b),4)
-        elif a == 'atan':
-            return round(math.atan(b),4)
-        elif a == 'csc':
-            if b <= -1 or b >= 1:
-                return round(1 / math.sin(b),4)
-            else: return None
-        elif a == 'sec':
-            if b <= -1 or b >= 1:
-                return round(1 / math.cos(b),4)
-            else: return None
-        elif a == 'cot':
-            return round(1 / math.tan(b),4)
+        if b == None:
+            return None
+        else:
+            if a == 'sin':
+                return round(math.sin(b),4)
+            elif a == 'cos':
+                return round(math.cos(b),4)
+            elif a == 'tan':
+                if b != pi/2:
+                    return round(math.tan(b),4)
+                else: return None
+            elif a == 'asin':
+                return round(math.asin(b),4)
+            elif a == 'acos':
+                return round(math.acos(b),4)
+            elif a == 'atan':
+                return round(math.atan(b),4)
+            elif a == 'csc':
+                if b <= -1 or b >= 1:
+                    return round(1 / math.sin(b),4)
+                else: return None
+            elif a == 'sec':
+                if b <= -1 or b >= 1:
+                    return round(1 / math.cos(b),4)
+                else: return None
+            elif a == 'cot':
+                return round(1 / math.tan(b),4)
+            
+            elif a == 'sinh':
+                return round(math.sinh(b),4)
+            elif a == 'cosh':
+                return round(math.cosh(b),4)
+            elif a == 'tanh':
+                return round(math.tanh(b),4)
+            elif a == 'asinh':
+                return round(math.asinh(b),4)
+            elif a == 'acosh':
+                return round(math.acosh(b),4)
+            elif a == 'atanh':
+                return round(math.atanh(b),4)
+            elif a == 'csch':
+                if b != 0:
+                    return round(1 / math.sinh(b),4)
+                else: return None
+            elif a == 'sech':
+                if 0 < b <= 1:
+                    return round(1 / math.cosh(b),4)
+                else: return None
+            elif a == 'coth':
+                if b < -1 or b > 1:
+                    return round(1 / math.tanh(b),4)
+                else: return None         
         
-        elif a == 'sinh':
-            return round(math.sinh(b),4)
-        elif a == 'cosh':
-            return round(math.cosh(b),4)
-        elif a == 'tanh':
-            return round(math.tanh(b),4)
-        elif a == 'asinh':
-            return round(math.asinh(b),4)
-        elif a == 'acosh':
-            return round(math.acosh(b),4)
-        elif a == 'atanh':
-            return round(math.atanh(b),4)
-        elif a == 'csch':
-            if b != 0:
-                return round(1 / math.sinh(b),4)
-            else: return None
-        elif a == 'sech':
-            if 0 < b <= 1:
-                return round(1 / math.cosh(b),4)
-            else: return None
-        elif a == 'coth':
-            if b < -1 or b > 1:
-                return round(1 / math.tanh(b),4)
-            else: return None
-        
-        elif a == 'ln':
-            if b < 0:
+        if a == 'ln':
+            if b <= 0:
                 return None
             else:
                 return round(math.log(b),4)
         elif a == 'log':
-            if b < 0:
+            if b <= 0:
                 return None
             else:
                 return round(math.log10(b),4)
